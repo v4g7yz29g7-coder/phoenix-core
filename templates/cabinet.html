@@ -1,0 +1,485 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐦‍🔥 ФЕНИКС · личная среда</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0B0B1A;
+            color: #E0E0FF;
+            min-height: 100vh;
+        }
+        
+        /* Верхняя навигация */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #222244;
+            background: rgba(11, 11, 26, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FF4400;
+            text-decoration: none;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .sparks {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FF4400;
+            font-weight: 600;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #FF4400;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0B0B1A;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Основной контейнер */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 81px);
+        }
+        
+        /* Боковое меню */
+        .sidebar {
+            width: 280px;
+            background: #111122;
+            border-right: 1px solid #222244;
+            padding: 30px 0;
+            overflow-y: auto;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            color: #aaaaff;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .menu-item:hover {
+            background: #1a1a2e;
+            color: #FF4400;
+            border-left-color: #FF4400;
+        }
+        
+        .menu-item.active {
+            background: #1a1a2e;
+            color: #FF4400;
+            border-left-color: #FF4400;
+        }
+        
+        .menu-item span {
+            font-size: 1.3rem;
+        }
+        
+        .divider {
+            height: 1px;
+            background: #222244;
+            margin: 20px 0;
+        }
+        
+        /* Основной контент */
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .content-header h2 {
+            color: #FF4400;
+            font-size: 2rem;
+        }
+        
+        .add-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: #FF4400;
+            color: #0B0B1A;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .add-btn:hover {
+            background: #ff6622;
+            transform: translateY(-2px);
+        }
+        
+        /* Сетка контента */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: #111122;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #222244;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            border-color: #FF4400;
+            box-shadow: 0 10px 30px rgba(255, 68, 0, 0.2);
+        }
+        
+        .card-preview {
+            height: 160px;
+            background: #1a1a2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .card-info {
+            padding: 20px;
+        }
+        
+        .card-info h3 {
+            color: #FF4400;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .card-info p {
+            color: #8888aa;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #555577;
+            font-size: 0.85rem;
+        }
+        
+        /* Музыкальный плеер (пример) */
+        .music-player {
+            background: #111122;
+            border-radius: 60px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #222244;
+        }
+        
+        .player-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .player-controls span {
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: #FF4400;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхняя панель -->
+    <div class="top-nav">
+        <a href="/" class="logo">🐦‍🔥 ФЕНИКС</a>
+        <div class="user-menu">
+            <div class="sparks">
+                <span>⚡</span>
+                <span>{{ sparks }} искр</span>
+            </div>
+            <div class="avatar">{{ username[0] }}</div>
+        </div>
+    </div>
+
+    <!-- Основная часть -->
+    <div class="main-container">
+        <!-- Боковое меню -->
+        <div class="sidebar">
+            <a href="#" class="menu-item active" onclick="showSection('library')">
+                <span>📚</span> Моя библиотека
+            </a>
+            <a href="#" class="menu-item" onclick="showSection('music')">
+                <span>🎵</span> Музыка
+            </a>
+            <a href="#" class="menu-item" onclick="showSection('video')">
+                <span>🎬</span> Видео
+            </a>
+            <a href="#" class="menu-item" onclick="showSection('knowledge')">
+                <span>📖</span> Знания
+            </a>
+            <div class="divider"></div>
+            <a href="#" class="menu-item" onclick="showSection('add')">
+                <span>➕</span> Добавить
+            </a>
+            <a href="#" class="menu-item" onclick="showSection('settings')">
+                <span>⚙️</span> Настройки
+            </a>
+            <a href="/" class="menu-item" onclick="return confirm('Выйти?')">
+                <span>🚪</span> Выйти
+            </a>
+        </div>
+
+        <!-- Контент -->
+        <div class="content" id="content-area">
+            <!-- Здесь будет динамически подгружаться контент -->
+        </div>
+    </div>
+
+    <script>
+        // Данные пользователя (будут подгружаться с сервера)
+        const userData = {
+            username: '{{ username }}',
+            sparks: {{ sparks }},
+            content: {
+                music: [
+                    { title: 'Космическая', artist: 'Феникс', duration: '3:45', type: 'music' },
+                    { title: 'Рассвет', artist: 'Брат', duration: '4:20', type: 'music' },
+                ],
+                video: [
+                    { title: 'Полёт Феникса', duration: '12:30', views: '1.2K', type: 'video' },
+                    { title: 'Рождение искры', duration: '8:15', views: '3.4K', type: 'video' },
+                ],
+                knowledge: [
+                    { title: 'Феникс', content: 'Символ вечного обновления', type: 'knowledge' },
+                    { title: 'Резонанс', content: 'Когда мысли совпадают', type: 'knowledge' },
+                ]
+            }
+        };
+
+        // Переключение разделов
+        function showSection(section) {
+            const contentArea = document.getElementById('content-area');
+            let html = '';
+
+            switch(section) {
+                case 'library':
+                    html = `
+                        <div class="content-header">
+                            <h2>📚 Моя библиотека</h2>
+                            <button class="add-btn" onclick="alert('Добавить в библиотеку')">
+                                <span>➕</span> Добавить
+                            </button>
+                        </div>
+                        <div class="content-grid">
+                            ${renderMixedContent()}
+                        </div>
+                    `;
+                    break;
+
+                case 'music':
+                    html = `
+                        <div class="content-header">
+                            <h2>🎵 Музыка</h2>
+                            <button class="add-btn" onclick="alert('Добавить музыку')">
+                                <span>➕</span> Добавить
+                            </button>
+                        </div>
+                        <div class="music-player">
+                            <span class="player-controls">
+                                <span>⏮️</span>
+                                <span>▶️</span>
+                                <span>⏭️</span>
+                            </span>
+                            <span>Сейчас ничего не играет</span>
+                        </div>
+                        <div class="content-grid">
+                            ${renderMusic()}
+                        </div>
+                    `;
+                    break;
+
+                case 'video':
+                    html = `
+                        <div class="content-header">
+                            <h2>🎬 Видео</h2>
+                            <button class="add-btn" onclick="alert('Добавить видео')">
+                                <span>➕</span> Добавить
+                            </button>
+                        </div>
+                        <div class="content-grid">
+                            ${renderVideo()}
+                        </div>
+                    `;
+                    break;
+
+                case 'knowledge':
+                    html = `
+                        <div class="content-header">
+                            <h2>📖 Знания</h2>
+                            <button class="add-btn" onclick="alert('Добавить знание')">
+                                <span>➕</span> Добавить
+                            </button>
+                        </div>
+                        <div class="content-grid">
+                            ${renderKnowledge()}
+                        </div>
+                    `;
+                    break;
+
+                case 'add':
+                    html = `
+                        <div class="content-header">
+                            <h2>➕ Добавить контент</h2>
+                        </div>
+                        <div style="background: #111122; padding: 30px; border-radius: 20px;">
+                            <p style="margin-bottom: 20px;">Что хотите добавить?</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                                <button class="add-btn" onclick="alert('Добавить музыку')">🎵 Музыку</button>
+                                <button class="add-btn" onclick="alert('Добавить видео')">🎬 Видео</button>
+                                <button class="add-btn" onclick="alert('Добавить знание')">📖 Знание</button>
+                                <button class="add-btn" onclick="alert('Добавить файл')">📁 Файл</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                default:
+                    html = '<h2>Раздел в разработке</h2>';
+            }
+
+            contentArea.innerHTML = html;
+
+            // Обновляем активный пункт меню
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function renderMusic() {
+            return userData.content.music.map(item => `
+                <div class="content-card" onclick="alert('Играет: ${item.title}')">
+                    <div class="card-preview">🎵</div>
+                    <div class="card-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.artist}</p>
+                        <div class="card-meta">
+                            <span>${item.duration}</span>
+                            <span>🎧</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderVideo() {
+            return userData.content.video.map(item => `
+                <div class="content-card" onclick="alert('Смотрим: ${item.title}')">
+                    <div class="card-preview">🎬</div>
+                    <div class="card-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.duration}</p>
+                        <div class="card-meta">
+                            <span>👁️ ${item.views}</span>
+                            <span>▶️</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderKnowledge() {
+            return userData.content.knowledge.map(item => `
+                <div class="content-card" onclick="alert('${item.content}')">
+                    <div class="card-preview">📖</div>
+                    <div class="card-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.content.substring(0, 30)}...</p>
+                        <div class="card-meta">
+                            <span>⚡ знание</span>
+                            <span>🔍</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMixedContent() {
+            return [
+                ...userData.content.music.map(m => ({...m, preview: '🎵'})),
+                ...userData.content.video.map(v => ({...v, preview: '🎬'})),
+                ...userData.content.knowledge.map(k => ({...k, preview: '📖'}))
+            ].map(item => `
+                <div class="content-card" onclick="alert('${item.title}')">
+                    <div class="card-preview">${item.preview}</div>
+                    <div class="card-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.artist || item.duration || item.content.substring(0, 20)}</p>
+                        <div class="card-meta">
+                            <span>⚡</span>
+                            <span>${item.type || 'контент'}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Показываем библиотеку при загрузке
+        window.onload = function() {
+            document.querySelector('.menu-item.active').click();
+        };
+    </script>
+</body>
+</html>

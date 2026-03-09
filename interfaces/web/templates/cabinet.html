@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>🐦‍🔥 ЛИЧНАЯ ВСЕЛЕННАЯ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0B0B1A;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            color: #E0E0FF;
+            padding: 2rem;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #2A2A4A;
+            padding-bottom: 1rem;
+        }
+        h1 { color: #FF4400; }
+        .sparks { color: #FF4400; }
+        .node-id { color: #4A4A6A; font-size: 0.8rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .module {
+            background: #111122;
+            border: 1px solid #2A2A4A;
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+        }
+        .module:hover {
+            border-color: #FF4400;
+        }
+        .add-module {
+            border: 2px dashed #2A2A4A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4A4A6A;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐦‍🔥 {{ username }}</h1>
+        <div class="sparks">⚡ {{ sparks }} искр</div>
+        <div class="node-id">узел: {{ node_id }}</div>
+    </div>
+    
+    <h2>твоя вселенная</h2>
+    <div class="grid">
+        <div class="module" onclick="alert('модуль знаний')">
+            <h3 style="color:#FF4400;">📚 знания</h3>
+            <p>база знаний, поиск, резонанс</p>
+        </div>
+        <div class="module" onclick="alert('музыкальный модуль')">
+            <h3 style="color:#FF4400;">🎵 музыка</h3>
+            <p>личная медиатека</p>
+        </div>
+        <div class="module" onclick="alert('видео модуль')">
+            <h3 style="color:#FF4400;">🎬 видео</h3>
+            <p>как youtube, но твой</p>
+        </div>
+        <div class="module add-module" onclick="alert('добавить модуль')">
+            <span style="font-size:3rem;">➕</span>
+        </div>
+    </div>
+    
+    <div style="margin-top: 3rem; text-align: center;">
+        <a href="/" style="color:#4A4A6A; text-decoration:none;">← на главную</a>
+    </div>
+</body>
+</html>

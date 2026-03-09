@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>🐦‍🔥 ФЕНИКС</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0B0B1A;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+            text-align: center;
+        }
+        h1 {
+            color: #FF4400;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+        }
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #2A2A4A;
+            color: white;
+            font-size: 1.5rem;
+            padding: 0.8rem 0;
+            margin-bottom: 2rem;
+            outline: none;
+            text-align: center;
+        }
+        input:focus {
+            border-bottom-color: #FF4400;
+        }
+        input::placeholder {
+            color: #2A2A4A;
+        }
+        button {
+            background: transparent;
+            border: 2px solid #FF4400;
+            color: #FF4400;
+            font-size: 2rem;
+            font-weight: 600;
+            padding: 1rem 3rem;
+            border-radius: 60px;
+            cursor: pointer;
+            letter-spacing: 4px;
+            margin-bottom: 4rem;
+        }
+        button:hover {
+            background: #FF4400;
+            color: #0B0B1A;
+        }
+        .enter {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+        }
+        .enter a {
+            color: #2A2A4A;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid #2A2A4A;
+            border-radius: 40px;
+        }
+        .enter a:hover {
+            border-color: #FF4400;
+            color: #FF4400;
+        }
+        #results {
+            margin-top: 2rem;
+            color: #E0E0FF;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐦‍🔥 ФЕНИКС</h1>
+        <input type="text" id="searchInput" placeholder="...">
+        <button onclick="search()">НАЙТИ</button>
+        <div id="results"></div>
+    </div>
+    <div class="enter">
+        <a href="/cabinet">🔑</a>
+    </div>
+    <script>
+        function search() {
+            const q = document.getElementById('searchInput').value;
+            if (!q) return;
+            fetch('/search?q=' + encodeURIComponent(q))
+                .then(r => r.json())
+                .then(data => {
+                    const div = document.getElementById('results');
+                    if (data.length === 0) {
+                        div.innerHTML = '<p>⋯ ничего нет</p>';
+                    } else {
+                        let html = '';
+                        data.forEach(item => {
+                            html += '<div style="padding:1rem; border-left:3px solid #FF4400; margin:1rem 0;">' +
+                                    '<strong style="color:#FF4400;">' + item.title + '</strong>' +
+                                    '<p>' + item.content + '</p></div>';
+                        });
+                        div.innerHTML = html;
+                    }
+                });
+        }
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') search();
+        });
+    </script>
+</body>
+</html>

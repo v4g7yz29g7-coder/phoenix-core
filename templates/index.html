@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>🐦‍🔥 ФЕНИКС</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0B0B1A;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #FF4400;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+        
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #2A2A4A;
+            color: white;
+            font-size: 1.5rem;
+            padding: 0.8rem 0;
+            margin-bottom: 2rem;
+            outline: none;
+            text-align: center;
+        }
+        
+        input:focus {
+            border-bottom-color: #FF4400;
+        }
+        
+        input::placeholder {
+            color: #2A2A4A;
+            font-style: italic;
+        }
+        
+        button {
+            background: transparent;
+            border: 2px solid #FF4400;
+            color: #FF4400;
+            font-size: 2rem;
+            font-weight: 600;
+            padding: 1rem 3rem;
+            border-radius: 60px;
+            cursor: pointer;
+            letter-spacing: 4px;
+            transition: 0.2s;
+            margin-bottom: 4rem;
+        }
+        
+        button:hover {
+            background: #FF4400;
+            color: #0B0B1A;
+        }
+        
+        .enter {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+        }
+        
+        .enter a {
+            color: #2A2A4A;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid #2A2A4A;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        
+        .enter a:hover {
+            border-color: #FF4400;
+            color: #FF4400;
+        }
+        
+        #results {
+            margin-top: 2rem;
+            color: #E0E0FF;
+            text-align: left;
+        }
+        
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 11, 26, 0.95);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .auth-card {
+            background: #111122;
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid #FF4400;
+            width: 300px;
+        }
+        
+        .auth-card input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #0B0B1A;
+            border: 1px solid #2A2A4A;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐦‍🔥 ФЕНИКС</h1>
+        
+        <input type="text" id="searchInput" placeholder="...">
+        
+        <button onclick="search()">НАЙТИ</button>
+        
+        <div id="results"></div>
+    </div>
+    
+    <div class="enter">
+        <a href="#" id="showAuthBtn">🔑</a>
+    </div>
+    
+    <div class="auth-modal" id="authModal">
+        <div class="auth-card">
+            <h3 style="color:#FF4400; margin-bottom:1rem;">вход</h3>
+            <input type="text" id="loginInput" placeholder="идентификатор">
+            <input type="password" id="passwordInput" placeholder="ключ">
+            <button onclick="handleLogin()" style="background:#FF4400; border:none; padding:1rem; width:100%; border-radius:8px; font-weight:bold;">войти</button>
+        </div>
+    </div>
+
+    <script>
+        function search() {
+            const q = document.getElementById('searchInput').value;
+            if (!q) return;
+            
+            fetch('/search?q=' + encodeURIComponent(q))
+                .then(r => r.json())
+                .then(data => {
+                    const div = document.getElementById('results');
+                    if (data.length === 0) {
+                        div.innerHTML = '<p style="color:#4A4A6A;">⋯ ничего нет</p>';
+                    } else {
+                        let html = '';
+                        data.forEach(item => {
+                            html += '<div style="padding:1rem; border-left:3px solid #FF4400; margin:1rem 0; background:#111122;">' +
+                                    '<strong style="color:#FF4400;">' + item.title + '</strong>' +
+                                    '<p style="color:#aaaaff;">' + item.content + '</p>' +
+                                    '</div>';
+                        });
+                        div.innerHTML = html;
+                    }
+                });
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') search();
+        });
+
+        document.getElementById('showAuthBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('authModal').style.display = 'flex';
+        });
+
+        window.handleLogin = function() {
+            alert('🚀 вход в личную вселенную');
+            document.getElementById('authModal').style.display = 'none';
+        };
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('authModal');
+            if (e.target === modal) modal.style.display = 'none';
+        };
+    </script>
+</body>
+</html>

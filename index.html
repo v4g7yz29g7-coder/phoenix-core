@@ -1,0 +1,525 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐦‍🔥 ФЕНИКС</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B0B1A;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #E0E0FF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ПЕРВАЯ СТРАНИЦА — ТОЛЬКО ПОИСК */
+        .main-page {
+            max-width: 600px;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: #FF4400;
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.05em;
+        }
+
+        .sub {
+            color: #4A4A6A;
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+
+        /* ПОИСК */
+        .search-container {
+            display: flex;
+            background: rgba(17, 17, 34, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid #2A2A4A;
+            border-radius: 60px;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .search-container:focus-within {
+            border-color: #FF4400;
+            box-shadow: 0 0 0 4px rgba(255, 68, 0, 0.1);
+        }
+
+        #searchInput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            color: white;
+            outline: none;
+        }
+
+        #searchInput::placeholder {
+            color: #3A3A5A;
+            font-style: italic;
+        }
+
+        #searchButton {
+            background: #FF4400;
+            border: none;
+            border-radius: 40px;
+            margin: 0.3rem;
+            padding: 0.7rem 2rem;
+            color: #0B0B1A;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #searchButton:hover {
+            background: #ff5511;
+        }
+
+        /* РЕЗУЛЬТАТЫ ПОИСКА */
+        #results {
+            margin-top: 2rem;
+            text-align: left;
+            display: none;
+        }
+
+        .result-item {
+            background: rgba(17, 17, 34, 0.6);
+            border-left: 3px solid #FF4400;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            color: #FF4400;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .result-content {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО ВХОДА */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 11, 26, 0.95);
+            backdrop-filter: blur(30px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .auth-card {
+            width: 400px;
+            background: rgba(20, 20, 35, 0.8);
+            backdrop-filter: blur(40px);
+            border-radius: 32px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 68, 0, 0.2);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            color: #4A4A6A;
+            cursor: pointer;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+        }
+
+        .auth-tab.active {
+            color: #FF4400;
+            border-bottom: 2px solid #FF4400;
+        }
+
+        .auth-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            padding: 1rem 1.5rem;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        .auth-input:focus {
+            border-color: rgba(255, 68, 0, 0.4);
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: #FF4400;
+            border: none;
+            border-radius: 40px;
+            padding: 1rem;
+            color: #0B0B1A;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 1rem 0;
+        }
+
+        .close-btn {
+            float: right;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* ЛИЧНАЯ ВСЕЛЕННАЯ */
+        .universe-page {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .universe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: #FF4400;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0B0B1A;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .user-name {
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .user-sparks {
+            color: #FF4400;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .logout-btn {
+            color: #4A4A6A;
+            cursor: pointer;
+            padding: 0.5rem 1.2rem;
+            border: 1px solid #2A2A4A;
+            border-radius: 40px;
+        }
+
+        .logout-btn:hover {
+            border-color: #FF4400;
+            color: #FF4400;
+        }
+
+        .universe-nav {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .nav-item {
+            color: #4A4A6A;
+            cursor: pointer;
+            padding: 0.5rem 0;
+        }
+
+        .nav-item.active {
+            color: #FF4400;
+            border-bottom: 2px solid #FF4400;
+        }
+
+        .universe-section {
+            display: none;
+        }
+
+        .universe-section.active {
+            display: block;
+        }
+
+        .section-title {
+            color: #FF4400;
+            font-size: 1.5rem;
+            font-weight: 350;
+            margin-bottom: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .module-card {
+            background: rgba(17, 17, 34, 0.6);
+            border: 1px solid #2A2A4A;
+            border-radius: 24px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            border-color: #FF4400;
+            transform: translateY(-5px);
+        }
+
+        .module-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-title {
+            color: #FF4400;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-desc {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ПЕРВАЯ СТРАНИЦА — ТОЛЬКО ПОИСК -->
+    <div class="main-page" id="mainPage">
+        <div class="logo">🐦‍🔥 ФЕНИКС</div>
+        <div class="sub">ПОИСК · ВХОД · ВСЕЛЕННАЯ</div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="что ищешь, брат?">
+            <button id="searchButton">НАЙТИ</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВХОДА -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-card">
+            <span class="close-btn" onclick="closeAuth()">✕</span>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchTab('login')">ВХОД</div>
+                <div class="auth-tab" onclick="switchTab('register')">СОЗДАТЬ</div>
+            </div>
+
+            <div id="loginForm">
+                <input type="text" class="auth-input" id="loginInput" placeholder="идентификатор">
+                <input type="password" class="auth-input" id="passwordInput" placeholder="ключ">
+                <button class="auth-btn" onclick="handleLogin()">ВОЙТИ</button>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <input type="text" class="auth-input" placeholder="идентификатор">
+                <input type="password" class="auth-input" placeholder="ключ">
+                <input type="password" class="auth-input" placeholder="подтверждение">
+                <button class="auth-btn" onclick="handleRegister()">СОЗДАТЬ ВСЕЛЕННУЮ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЛИЧНАЯ ВСЕЛЕННАЯ -->
+    <div class="universe-page" id="universePage">
+        <div class="universe-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">И</div>
+                <div>
+                    <div class="user-name" id="userName">Исследователь</div>
+                    <div class="user-sparks">⚡ <span id="userSparks">128</span> искр</div>
+                </div>
+            </div>
+            <div class="logout-btn" onclick="logout()">выйти</div>
+        </div>
+
+        <div class="universe-nav">
+            <div class="nav-item active" onclick="showSection('core')">ядро</div>
+            <div class="nav-item" onclick="showSection('spaces')">пространства</div>
+            <div class="nav-item" onclick="showSection('resonance')">резонанс</div>
+        </div>
+
+        <div id="coreSection" class="universe-section active">
+            <div class="section-title">🧠 ядро</div>
+            <div class="grid">
+                <div class="module-card">
+                    <div class="module-icon">🤖</div>
+                    <div class="module-title">личный помощник</div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon">📚</div>
+                    <div class="module-title">база знаний</div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon">⚡</div>
+                    <div class="module-title">искры</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="spacesSection" class="universe-section">
+            <div class="section-title">🎭 пространства</div>
+            <div class="grid">
+                <div class="module-card">
+                    <div class="module-icon">🎵</div>
+                    <div class="module-title">медиатека</div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon">🎬</div>
+                    <div class="module-title">видео</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="resonanceSection" class="universe-section">
+            <div class="section-title">🔄 резонанс</div>
+            <div class="grid">
+                <div class="module-card">
+                    <div class="module-icon">👥</div>
+                    <div class="module-title">мои люди</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Показываем окно входа через 2 секунды
+        setTimeout(() => {
+            document.getElementById('authModal').style.display = 'flex';
+        }, 2000);
+
+        function closeAuth() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+        }
+
+        function handleLogin() {
+            const login = document.getElementById('loginInput').value;
+            if (!login) return;
+            
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('universePage').style.display = 'block';
+            document.getElementById('authModal').style.display = 'none';
+            document.getElementById('userName').textContent = login;
+            document.getElementById('userAvatar').textContent = login[0].toUpperCase();
+        }
+
+        function logout() {
+            document.getElementById('universePage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.universe-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section + 'Section').classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Поиск
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const query = document.getElementById('searchInput').value;
+            if (!query) return;
+
+            fetch('/api/search?q=' + encodeURIComponent(query))
+                .then(r => r.json())
+                .then(data => {
+                    const div = document.getElementById('results');
+                    div.style.display = 'block';
+                    
+                    if (data.length === 0) {
+                        div.innerHTML = '<p style="color:#4A4A6A;">⋯ ничего нет</p>';
+                    } else {
+                        let html = '';
+                        data.forEach(item => {
+                            html += `
+                                <div class="result-item">
+                                    <div class="result-title">${item.title}</div>
+                                    <div class="result-content">${item.content}</div>
+                                </div>
+                            `;
+                        });
+                        div.innerHTML = html;
+                    }
+                });
+        });
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') document.getElementById('searchButton').click();
+        });
+    </script>
+</body>
+</html>
